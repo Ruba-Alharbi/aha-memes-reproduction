@@ -1,0 +1,6 @@
+model,modality,macro_f1_mean,macro_f1_std,accuracy_mean,accuracy_std,hateful_recall_mean,hateful_recall_std,paper_macro_f1,paper_accuracy,paper_hateful_recall,delta_f1
+Majority baseline,-,0.399,,0.663,,0.000,,0.399,0.663,0.000,0.000
+MARBERTv2,text,0.718,0.013,0.760,0.009,0.555,0.033,0.709,0.743,0.596,+0.009
+ConvNeXt-V2-Tiny,image,0.652,0.019,0.702,0.012,0.483,0.043,0.657,0.700,0.513,-0.005
+BEiT-base,image,0.653,0.002,0.701,0.005,0.490,0.012,0.651,0.708,0.451,+0.002
+MARBERTv2 + BEiT,late fusion,0.729,0.005,0.757,0.007,0.647,0.017,0.724,0.750,0.656,+0.005
