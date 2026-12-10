@@ -35,7 +35,7 @@ scripts/     strip_notebooks.py: removes notebook outputs before publishing
 ```
 
 | Notebook | What it does |
-|---|---|---|
+|---|---|
 | `01_text_setup_and_unfixed_runs` | Setup, Majority baseline, MARBERTv2 runs without the fix |
 | `02_text_fixed_runs` | MARBERTv2, three seeds, with the LayerNorm fix |
 | `03_text_error_analysis` | Text-only error analysis (fixed runs) |
