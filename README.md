@@ -10,7 +10,7 @@ A three-seed reproduction of the binary hate-detection baselines (Task A1) from
 
 ## Notebooks
 
-The [`Notebooks/`](Notebooks/) folder contains the Colab notebooks we ran, **with their outputs**, so every result can be checked without rerunning anything.
+The [`Notebooks/`](Notebooks/) folder contains the Colab notebooks we ran, **with their saved outputs**, so every result can be inspected without rerunning anything. Re-running the analysis notebooks (`03`, `04_Fusion_ErrorAnalysis`, `05`) requires the training outputs under `runs/`, which are not included: retrain the models first.
 
 | Notebook | What it does | 
 |---|---|
@@ -22,7 +22,7 @@ The [`Notebooks/`](Notebooks/) folder contains the Colab notebooks we ran, **wit
 | `AHA-Memes_04_Fusion_ErrorAnalysis` | Fusion error analysis | 
 | `AHA-Memes_05_Comparison_Stats` | Final comparison, McNemar and paired bootstrap |
 
-**To rerun them:** open them in Google Colab with a T4 GPU runtime, in the order above. `02` expects the official code and data to be in place already, so on a fresh setup run only the setup cells of `01` first (clone, install, download the data), then `02`; skip `01`'s training cells. They were run with the project stored in Google Drive (`/content/drive/MyDrive/ADL_AHA-Memes`); to run them elsewhere, change that path in their first cell. Training all models with three seeds took about 9 hours on a T4. Retraining gives numbers close to ours but not identical, because GPU training is not fully deterministic (see the notes below).
+**To rerun them:** open them in Google Colab with a T4 GPU runtime, in the order above. `02` expects the official code and data to be in place already, so on a fresh setup run only the setup cells of `01` first (clone, install, download the data), then `02`; skip `01`'s training cells. They were run with the project stored in Google Drive (`/content/drive/MyDrive/ADL_AHA-Memes`); to run them elsewhere, change that path in their first cell. Training all models with three seeds took about 9 hours on a T4. Retraining gives numbers close to ours but not identical, because GPU training is not fully deterministic (see the notes below). The data is downloaded from Hugging Face; if the dataset asks for access, accept its terms on the dataset page and add a read token as `HF_TOKEN` in Colab Secrets.
 
 ## Main findings
 
