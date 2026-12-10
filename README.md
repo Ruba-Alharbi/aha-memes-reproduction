@@ -43,7 +43,7 @@ The [`Notebooks/`](Notebooks/) folder contains the Colab notebooks we ran, **wit
 ## Repository layout
 
 ```
-notebooks/                       the Colab notebooks we ran, with outputs
+Notebooks/                       the Colab notebooks we ran, with outputs
 patches/fix_layernorm_reload.py  checkpoint-reload fix for the text model (see notes)
 results/                         result tables (CSV): main, per seed, significance, OCR length
 requirements.txt
