@@ -20,7 +20,7 @@ The [`Notebooks/`](Notebooks/) folder contains the Colab notebooks we ran, **wit
 | `AHA-Memes_04_Image_Fusion` | Image-only runs: ConvNeXt-V2-Tiny and BEiT-base, three seeds each (`PART = 'image'`) | 
 | `AHA-Memes_04_Fusion_Run` | MARBERTv2 + BEiT late fusion, three seeds | 
 | `AHA-Memes_04_Fusion_ErrorAnalysis` | Fusion error analysis | 
-| `AHA-Memes_05_Comparison_Stats` | Final comparison, McNemar and paired bootstrap |
+| `AHA-Memes_05_Comparison_Stats` | Final comparison, McNemar and paired bootstrap. Example memes are off by default (`RUN_EXAMPLES`) |
 
 **To rerun them:** open them in Google Colab with a T4 GPU runtime, in the order above. `02` expects the official code and data to be in place already, so on a fresh setup run only the setup cells of `01` first (clone, install, download the data), then `02`; skip `01`'s training cells. They were run with the project stored in Google Drive (`/content/drive/MyDrive/ADL_AHA-Memes`); to run them elsewhere, change that path in their first cell. Training all models with three seeds took about 9 hours on a T4. Retraining gives numbers close to ours but not identical, because GPU training is not fully deterministic (see the notes below). The data is downloaded from Hugging Face; if the dataset asks for access, accept its terms on the dataset page and add a read token as `HF_TOKEN` in Colab Secrets.
 
@@ -29,6 +29,7 @@ The [`Notebooks/`](Notebooks/) folder contains the Colab notebooks we ran, **wit
 - **RQ1, reproduction.** All four models reproduce the published Macro-F1 within ±0.01 on a single Colab T4 GPU, and the ranking is the same (fusion > text > image).
 - **RQ2, significance.** Late fusion's Macro-F1 gain over text-only (+0.011) is not statistically significant (95% CI [−0.007, +0.030]; McNemar p = 0.75 / 0.19 / 0.33). Its gain in hateful recall (+0.092, CI [+0.061, +0.125]) is significant.
 - **RQ3, where fusion helps.** The image helps most on short-text memes: hateful recall rises from 0.39 to 0.52 on the shortest OCR-length quartile. The cost is more false alarms: fusion misses 31 fewer hateful memes but raises 34 more false positives.
+- **Dialect (exploratory).** Egyptian memes are the largest and hardest group (768 of 1,000). Fusion raises hateful recall from 0.38 to 0.50 and Macro-F1 from 0.652 to 0.674.
 
 ## Results (test set, mean ± std over seeds 42/43/44)
 
@@ -45,7 +46,7 @@ The [`Notebooks/`](Notebooks/) folder contains the Colab notebooks we ran, **wit
 ```
 Notebooks/                       the Colab notebooks we ran, with outputs
 patches/fix_layernorm_reload.py  checkpoint-reload fix for the text model (see notes)
-results/                         result tables (CSV): main, per seed, significance, OCR length
+results/                         result tables (CSV): main, per seed, significance, OCR length, dialect
 requirements.txt
 ```
 
