@@ -34,16 +34,16 @@ figures/     figures used in the report and slides
 scripts/     strip_notebooks.py: removes notebook outputs before publishing
 ```
 
-| Notebook | What it does | Ran by |
-|---|---|---|
-| `01_text_setup_and_unfixed_runs` | Setup, Majority baseline, MARBERTv2 runs without the fix | Ruba |
-| `02_text_fixed_runs` | MARBERTv2, three seeds, with the LayerNorm fix | Ruba |
-| `03_text_error_analysis` | Text-only error analysis (fixed runs) | Ruba |
-| `04_image_runs` | ConvNeXt-V2-Tiny and BEiT-base, three seeds each | Ruba |
-| `05_fusion_runs` | MARBERTv2 + BEiT late fusion, three seeds | Gharam |
-| `06_fusion_error_analysis` | Fusion error analysis | Gharam |
-| `07_comparison_and_significance` | Final comparison, McNemar and paired bootstrap | Gharam |
-| `08_figures` | Figures for the report and slides | Ruba |
+| Notebook | What it does | 
+|---|---|
+| `01_text_setup_and_unfixed_runs` | Setup, Majority baseline, MARBERTv2 runs without the fix |
+| `02_text_fixed_runs` | MARBERTv2, three seeds, with the LayerNorm fix | 
+| `03_text_error_analysis` | Text-only error analysis (fixed runs) |
+| `04_image_runs` | ConvNeXt-V2-Tiny and BEiT-base, three seeds each | 
+| `05_fusion_runs` | MARBERTv2 + BEiT late fusion, three seeds | 
+| `06_fusion_error_analysis` | Fusion error analysis | 
+| `07_comparison_and_significance` | Final comparison, McNemar and paired bootstrap |
+| `08_figures` | Figures for the report and slides |
 
 ## How to reproduce
 
