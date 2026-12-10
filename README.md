@@ -6,6 +6,8 @@ A three-seed reproduction of the binary hate-detection baselines (Task A1) from
 
 **Authors:** Ruba Alharbi and Gharam Alotaibi. Advanced Deep Learning course project, Department of Computer Science and Artificial Intelligence, Umm Al-Qura University, December 2026.
 
+> ⚠️ **Content warning:** the notebook outputs in this repository include examples of hateful and offensive Arabic memes (images and OCR text) from the AHA-Memes test set, shown for research and error analysis only.
+
 ## Main findings
 
 - **RQ1, reproduction.** All four models reproduce the published Macro-F1 within ±0.01 on a single Colab T4 GPU, and the ranking is the same (fusion > text > image).
@@ -27,23 +29,24 @@ Per-seed results, significance tests and the OCR-length breakdown are in [`resul
 ## Repository layout
 
 ```
-notebooks/   Colab notebooks, in run order (outputs removed, see "Data and ethics")
+notebooks/   Colab notebooks, in run order, with their outputs (see the content warning)
 patches/     fix_layernorm_reload.py: the checkpoint-reload fix for the text model
 results/     result tables (CSV): main, per seed, significance, OCR length
 figures/     figures used in the report and slides
-scripts/     strip_notebooks.py: removes notebook outputs before publishing
+scripts/     add_content_warning.py: adds the content-warning cell to each notebook
+             strip_notebooks.py: optional, removes all notebook outputs
 ```
 
-| Notebook | What it does | 
-|---|---|
-| `01_text_setup_and_unfixed_runs` | Setup, Majority baseline, MARBERTv2 runs without the fix |
-| `02_text_fixed_runs` | MARBERTv2, three seeds, with the LayerNorm fix | 
-| `03_text_error_analysis` | Text-only error analysis (fixed runs) |
-| `04_image_runs` | ConvNeXt-V2-Tiny and BEiT-base, three seeds each | 
-| `05_fusion_runs` | MARBERTv2 + BEiT late fusion, three seeds | 
-| `06_fusion_error_analysis` | Fusion error analysis | 
-| `07_comparison_and_significance` | Final comparison, McNemar and paired bootstrap |
-| `08_figures` | Figures for the report and slides |
+| Notebook | What it does | Ran by |
+|---|---|---|
+| `01_text_setup_and_unfixed_runs` | Setup, Majority baseline, MARBERTv2 runs without the fix | Ruba |
+| `02_text_fixed_runs` | MARBERTv2, three seeds, with the LayerNorm fix | Ruba |
+| `03_text_error_analysis` | Text-only error analysis (fixed runs) | Ruba |
+| `04_image_runs` | ConvNeXt-V2-Tiny and BEiT-base, three seeds each | Ruba |
+| `05_fusion_runs` | MARBERTv2 + BEiT late fusion, three seeds | Gharam |
+| `06_fusion_error_analysis` | Fusion error analysis | Gharam |
+| `07_comparison_and_significance` | Final comparison, McNemar and paired bootstrap | Gharam |
+| `08_figures` | Figures for the report and slides | Ruba |
 
 ## How to reproduce
 
@@ -77,7 +80,7 @@ Shared settings: AdamW, weight decay 0.01, linear schedule with 6% warmup, max l
 
 ## Data and ethics
 
-- The AHA-Memes dataset ([QCRI/AHA-MEMES](https://huggingface.co/datasets/QCRI/AHA-MEMES)) is licensed **CC BY-NC 4.0** and contains offensive and hateful content, including names and social-media handles. **No data, images or meme text are included in this repository.** Notebook outputs were removed with `scripts/strip_notebooks.py` for the same reason.
+- The AHA-Memes dataset ([QCRI/AHA-MEMES](https://huggingface.co/datasets/QCRI/AHA-MEMES)) is licensed **CC BY-NC 4.0** and contains offensive and hateful content. The dataset itself is not included in this repository: download it from Hugging Face. The notebook outputs show a small number of examples from the test set for error analysis, as the original paper does, used for non-commercial research only.
 - Dialect labels used in the analysis are model-generated metadata (Gemini 3.1 Pro), not human annotations, so the dialect analysis is exploratory.
 - Hate-detection models make errors in both directions and should support human moderators rather than replace them.
 
@@ -98,33 +101,3 @@ If you use this reproduction, please cite the original paper:
 ## Acknowledgements
 
 This work builds entirely on the authors' [official code](https://github.com/MohamedBayan/AHA-Memes) and data.
-
-Do not commit access tokens, `.env` files, raw images, downloaded datasets, model checkpoints, or prediction dumps containing sensitive data.
-
-## Installation
-
-For analysis and figures:
-
-```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-```
-
-For fine-tuning, install a PyTorch build compatible with the available CUDA version, then run:
-
-```bash
-pip install -r requirements-train.txt
-```
-
-## Running the figures notebook
-
-Open `notebooks/AHA_Memes_06_Publication_Figures.ipynb` in Google Colab or Jupyter. Update the paths to the locally available result tables and prediction files, then run all cells. The same code is available as `scripts/AHA_Memes_06_Publication_Figures.py`.
-
-## Important interpretation note
-
-The reproduction supports close agreement with the published Task A1 results. A small Macro-F1 difference between text-only and fusion models should not be described as a statistically significant overall improvement unless the corresponding paired test or confidence interval supports that claim. Exploratory OCR-length and dialect analyses should be labelled as exploratory.
-
-## Citation
-
-Please cite the original AHA-Memes paper and dataset when using the benchmark or this reproduction.
