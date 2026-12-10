@@ -1,0 +1,4 @@
+dialect,n,hateful_share,text_macro_f1,fusion_macro_f1,text_hateful_recall,fusion_hateful_recall,text_false_alarm_rate,fusion_false_alarm_rate
+egyptian,768,0.26,0.652,0.674,0.384,0.495,0.105,0.153
+msa,164,0.66,0.742,0.749,0.847,0.917,0.370,0.448
+mixed,24,0.46,0.788,0.775,0.758,0.758,0.179,0.205
