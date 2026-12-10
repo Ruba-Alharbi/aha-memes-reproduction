@@ -6,8 +6,6 @@ A three-seed reproduction of the binary hate-detection baselines (Task A1) from
 
 **Authors:** Ruba Alharbi and Gharam Alotaibi. Advanced Deep Learning course project, Department of Computer Science and Artificial Intelligence, Umm Al-Qura University, December 2026.
 
-📄 **Report:** [ADL_AHA_Memes_Reproduction_Report.pdf](ADL_AHA_Memes_Reproduction_Report.pdf)
-
 > ⚠️ **Content warning:** the notebook outputs in this repository include examples of hateful and offensive Arabic memes (images and OCR text) from the AHA-Memes test set, shown for research and error analysis only. They do not reflect the views of the authors.
 
 ## Notebooks
