@@ -1,0 +1,7 @@
+# Analysis and figure generation
+numpy>=1.24
+scikit-learn>=1.3
+datasets>=3.0
+huggingface_hub>=0.26
+Pillow>=10.0
+matplotlib>=3.7
