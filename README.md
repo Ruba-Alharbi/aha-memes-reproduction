@@ -6,7 +6,24 @@ A three-seed reproduction of the binary hate-detection baselines (Task A1) from
 
 **Authors:** Ruba Alharbi and Gharam Alotaibi. Advanced Deep Learning course project, Department of Computer Science and Artificial Intelligence, Umm Al-Qura University, December 2026.
 
-> ⚠️ **Content warning:** the notebook outputs in this repository include examples of hateful and offensive Arabic memes (images and OCR text) from the AHA-Memes test set, shown for research and error analysis only.
+> ⚠️ **Content warning:** the notebook outputs in this repository include examples of hateful and offensive Arabic memes (images and OCR text) from the AHA-Memes test set, shown for research and error analysis only. They do not reflect the views of the authors.
+
+## Notebooks
+
+The [`notebooks/`](notebooks/) folder contains the Colab notebooks we ran, **with their outputs**, so every result can be checked without rerunning anything.
+
+| Notebook | What it does | Ran by |
+|---|---|---|
+| `AHA-Memes_01_Setup_TextOnly_v2` | Reference only: our first MARBERTv2 runs **without** the LayerNorm fix (kept as evidence of the bug, see notes). Do not use for the text results | Ruba |
+| `AHA-Memes_02_TextOnly_Fixed` | **The text-only notebook to run.** MARBERTv2, three seeds, with the LayerNorm fix. All text results come from it | Ruba |
+| `AHA-Memes_03_TextOnly_ErrorAnalysis_v2` | Text-only error analysis (fixed runs) | Ruba |
+| `AHA-Memes_04_Image_Fusion` | Image-only runs: ConvNeXt-V2-Tiny and BEiT-base, three seeds each (`PART = 'image'`) | Ruba |
+| `AHA-Memes_04_Fusion_Run` | MARBERTv2 + BEiT late fusion, three seeds | Gharam |
+| `AHA-Memes_04_Fusion_ErrorAnalysis` | Fusion error analysis | Gharam |
+| `AHA-Memes_05_Comparison_Stats` | Final comparison, McNemar and paired bootstrap | Gharam |
+| `AHA_Memes_06_Publication_Figures` | Figures for the report and slides | Ruba |
+
+**To rerun them:** open them in Google Colab with a T4 GPU runtime, in the order above. `02` expects the official code and data to be in place already, so on a fresh setup run only the setup cells of `01` first (clone, install, download the data), then `02`; skip `01`'s training cells. They were run with the project stored in Google Drive (`/content/drive/MyDrive/ADL_AHA-Memes`); to run them elsewhere, change that path in their first cell. Training all models with three seeds took about 9 hours on a T4. Retraining gives numbers close to ours but not identical, because GPU training is not fully deterministic (see the notes below).
 
 ## Main findings
 
@@ -24,63 +41,38 @@ A three-seed reproduction of the binary hate-detection baselines (Task A1) from
 | Image: BEiT-base | 0.653 ± 0.002 | 0.651 | 0.701 ± 0.005 | 0.490 ± 0.012 |
 | Fusion: MARBERTv2 + BEiT | **0.729 ± 0.005** | 0.724 | 0.757 ± 0.007 | **0.647 ± 0.017** |
 
-Per-seed results, significance tests and the OCR-length breakdown are in [`results/`](results/).
-
 ## Repository layout
 
 ```
-notebooks/   Colab notebooks, in run order, with their outputs (see the content warning)
-patches/     fix_layernorm_reload.py: the checkpoint-reload fix for the text model
-results/     result tables (CSV): main, per seed, significance, OCR length
-figures/     figures used in the report and slides
-scripts/     add_content_warning.py: adds the content-warning cell to each notebook
-             strip_notebooks.py: optional, removes all notebook outputs
+notebooks/                       the Colab notebooks we ran, with outputs
+patches/fix_layernorm_reload.py  checkpoint-reload fix for the text model (see notes)
+results/                         result tables (CSV): main, per seed, significance, OCR length
+requirements.txt
 ```
 
-| Notebook | What it does | Ran by |
-|---|---|---|
-| `01_text_setup_and_unfixed_runs` | Setup, Majority baseline, MARBERTv2 runs without the fix | Ruba |
-| `02_text_fixed_runs` | MARBERTv2, three seeds, with the LayerNorm fix | Ruba |
-| `03_text_error_analysis` | Text-only error analysis (fixed runs) | Ruba |
-| `04_image_runs` | ConvNeXt-V2-Tiny and BEiT-base, three seeds each | Ruba |
-| `05_fusion_runs` | MARBERTv2 + BEiT late fusion, three seeds | Gharam |
-| `06_fusion_error_analysis` | Fusion error analysis | Gharam |
-| `07_comparison_and_significance` | Final comparison, McNemar and paired bootstrap | Gharam |
-| `08_figures` | Figures for the report and slides | Ruba |
+## Setup used
 
-## How to reproduce
-
-All runs use the authors' official code and their dev-selected hyperparameters (`configs/selected.json`).
-
-1. Open the notebooks in Google Colab with a **T4 GPU** runtime.
-2. Each notebook clones the [official repository](https://github.com/MohamedBayan/AHA-Memes), installs it, and pins Transformers:
-   ```bash
-   pip install -e . && pip install -r requirements-train.txt
-   pip install "transformers>=5.5,<5.6"
-   ```
-3. Download the data with `python -m aha.download` (train/dev/test, about 1.3 GB).
-4. For the text model, apply the checkpoint fix once: `python patches/fix_layernorm_reload.py` (from the official repo root).
-5. Run the notebooks in order. Each model is trained with seeds 42, 43 and 44; the best epoch is chosen on dev Macro-F1 and the test set is scored once.
+All runs use the authors' [official code](https://github.com/MohamedBayan/AHA-Memes) and their dev-selected hyperparameters (`configs/selected.json`).
 
 | Model | LR | Head LR | Epochs | Batch |
 |---|---|---|---|---|
-| MARBERTv2 | 3e-5 | – | 10 | 32 |
-| ConvNeXt-V2-Tiny | 5e-5 | – | 15 | 32 |
-| BEiT-base | 5e-5 | – | 15 | 32 |
-| MARBERTv2 + BEiT | 2e-5 | 1e-4 | 5 | 16 |
+| MARBERTv2 (text) | 3e-5 | – | 10 | 32 |
+| ConvNeXt-V2-Tiny (image) | 5e-5 | – | 15 | 32 |
+| BEiT-base (image) | 5e-5 | – | 15 | 32 |
+| MARBERTv2 + BEiT (late fusion) | 2e-5 | 1e-4 | 5 | 16 |
 
-Shared settings: AdamW, weight decay 0.01, linear schedule with 6% warmup, max length 128 tokens, cross-entropy loss, threshold 0.5. No class weights, no data augmentation. One MARBERTv2 run takes about 15 minutes on a T4.
+Shared settings: full fine-tuning, AdamW, weight decay 0.01, linear schedule with 6% warmup, max length 128 tokens, cross-entropy loss, threshold 0.5, no class weights, no data augmentation. Each model is trained with seeds 42, 43 and 44; the best epoch is chosen on dev Macro-F1 and the test set is scored once. Hardware: one NVIDIA T4 (Google Colab).
 
 ## Reproducibility notes
 
 1. **Library version.** A fresh install pulls a Transformers version newer than 5.5, and the official scripts then fail because `TrainingArguments` no longer accepts `warmup_ratio`. Pinning `transformers>=5.5,<5.6` fixes it without touching the code.
-2. **Silent checkpoint bug (text model).** Transformers 5.5 saves MARBERTv2's LayerNorm weights under legacy names (`gamma`/`beta`). The Trainer's `load_best_model_at_end` then restores every weight of the best epoch except LayerNorm, which keeps its last-epoch values. [`patches/fix_layernorm_reload.py`](patches/fix_layernorm_reload.py) reloads the best checkpoint with `from_pretrained`. Effect: Macro-F1 0.710 ± 0.022 → 0.718 ± 0.013, smaller than the seed variance. The fusion script keeps its best epoch in memory, and for all six image runs the final dev score equals the best recorded dev score, so neither is affected.
+2. **Silent checkpoint bug (text model).** Transformers 5.5 saves MARBERTv2's LayerNorm weights under legacy names (`gamma`/`beta`). The Trainer's `load_best_model_at_end` then restores every weight of the best epoch except LayerNorm, which keeps its last-epoch values. [`patches/fix_layernorm_reload.py`](patches/fix_layernorm_reload.py) reloads the best checkpoint with `from_pretrained` (run it once from the official repo root). Effect: Macro-F1 0.710 ± 0.022 → 0.718 ± 0.013, smaller than the seed variance. The fusion script keeps its best epoch in memory, and for all image runs the final dev score equals the best recorded dev score, so neither is affected.
 3. **GPU nondeterminism.** Two text runs with identical settings and seed 42 gave test Macro-F1 of 0.724 and 0.712. Single-run differences of about 0.01 between models should not be read as a clear win.
 4. **Documentation mismatch.** The official README's example command trains fusion for 10 epochs; `selected.json`, which the run script reads, uses 5. We followed `selected.json`.
 
 ## Data and ethics
 
-- The AHA-Memes dataset ([QCRI/AHA-MEMES](https://huggingface.co/datasets/QCRI/AHA-MEMES)) is licensed **CC BY-NC 4.0** and contains offensive and hateful content. The dataset itself is not included in this repository: download it from Hugging Face. The notebook outputs show a small number of examples from the test set for error analysis, as the original paper does, used for non-commercial research only.
+- The AHA-Memes dataset ([QCRI/AHA-MEMES](https://huggingface.co/datasets/QCRI/AHA-MEMES), CC BY-NC 4.0) is downloaded by the notebooks from Hugging Face and is not included here. The notebook outputs show a small number of test-set examples for error analysis, as the original paper does, for non-commercial research only.
 - Dialect labels used in the analysis are model-generated metadata (Gemini 3.1 Pro), not human annotations, so the dialect analysis is exploratory.
 - Hate-detection models make errors in both directions and should support human moderators rather than replace them.
 
