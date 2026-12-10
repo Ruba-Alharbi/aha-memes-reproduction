@@ -1,8 +1,0 @@
--r requirements.txt
-
-# Fine-tuning the text, image, and late-fusion baselines.
-# Install a PyTorch build compatible with your CUDA version first:
-# https://pytorch.org/get-started/locally/
-torch>=2.2
-transformers>=4.45
-accelerate>=0.34
